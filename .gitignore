@@ -1,0 +1,16 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+bin/
+obj/
+.venv/
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/UserSettings/
+unity/Builds/
+unity/*.csproj
+unity/*.sln
