@@ -32,7 +32,7 @@ export class AdaptiveCamera {
     const deep = Math.max(0, sim.depth);
     const speed = (sim.vx - 27) / 40;
 
-    const wantDist = 34 + Math.min(alt, 34) * 0.62 + deep * 0.12 + speed * 7;
+    const wantDist = 38 + Math.min(alt, 34) * 0.62 + deep * 0.12 + speed * 7;
     this.dist += (wantDist - this.dist) * ease(dt, 2.4);
     const focusY = sim.depth > 0 ? ground * 0.5 + sim.y * 0.5 : ground * 0.42 + sim.y * 0.58;
     const lead = 11 + speed * 5;

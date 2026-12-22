@@ -8,7 +8,7 @@ const PER_CLOUD = 15;
 const MAX = 12;
 const SHARDS = 7;
 
-/** Floating lumen clouds: layered additive mist around drifting bright shards. */
+/** Floating lumen clouds: layered HDR mist around drifting bright shards. */
 export class LumenViews {
   readonly group = new THREE.Group();
   private readonly mist: THREE.InstancedMesh;
@@ -17,7 +17,7 @@ export class LumenViews {
 
   constructor(tex: TextureSet) {
     const mat = new THREE.MeshBasicMaterial({
-      map: tex.lumen_sprite, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, opacity: 0.6,
+      map: tex.lumen_sprite, transparent: true, depthWrite: false, fog: false, opacity: 0.8,
     });
     this.mist = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), mat, MAX * PER_CLOUD);
     this.mist.renderOrder = 11;
@@ -56,7 +56,7 @@ export class LumenViews {
         );
         this.mist.setMatrixAt(n, m);
         const pulse = 0.7 + 0.3 * Math.sin(time * 3 + i);
-        this.mist.setColorAt(n, i % 3 === 0 ? col.setRGB(0.55 * pulse, 0.75 * pulse, 1.4 * pulse) : col.setRGB(1.0 * pulse, 0.85 * pulse, 0.62 * pulse));
+        this.mist.setColorAt(n, i % 3 === 0 ? col.setRGB(0.2 * pulse, 0.55 * pulse, 2.4 * pulse) : col.setRGB(1.7 * pulse, 0.95 * pulse, 0.3 * pulse));
         n++;
       }
       for (let i = 0; i < SHARDS; i++) {

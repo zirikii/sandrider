@@ -26,6 +26,7 @@ export class Rider {
   private readonly pts: THREE.Vector3[] = [];
   private readonly prev: THREE.Vector3[] = [];
   private readonly reins: THREE.Mesh[] = [];
+  private readonly hooks: THREE.Mesh[] = [];
   private crouch = 0;
   private started = false;
 
@@ -76,11 +77,15 @@ export class Rider {
       this.pts.push(v(0, 0, 0));
       this.prev.push(v(0, 0, 0));
     }
+    const hookGeo = new THREE.TorusGeometry(0.24, 0.045, 8, 18, Math.PI * 1.35);
     const rope = new THREE.CylinderGeometry(0.028, 0.028, 1, 5);
     for (let i = 0; i < 2; i++) {
       const r = new THREE.Mesh(rope, saddle);
+      const hook = new THREE.Mesh(hookGeo, plate);
+      hook.matrixAutoUpdate = false;
       this.reins.push(r);
-      this.group.add(r);
+      this.hooks.push(hook);
+      this.group.add(r, hook);
     }
     this.body.matrixAutoUpdate = false;
     this.group.add(this.body, this.cloak);
@@ -103,6 +108,7 @@ export class Rider {
     [0.3, -0.3].forEach((z, i) => {
       const a = v(0.92, 1.3, z).applyMatrix4(this.body.matrix);
       const b = v(-1.5, 1.75, z * 3.2).applyMatrix4(head);
+      this.hooks[i].matrix.copy(head).multiply(new THREE.Matrix4().makeTranslation(-1.5, 1.6, z * 3.2));
       const r = this.reins[i];
       r.position.copy(a).add(b).multiplyScalar(0.5);
       r.scale.set(1, a.distanceTo(b), 1);

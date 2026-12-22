@@ -19,7 +19,7 @@ TAU = math.tau
 
 # Direction to the sun in the preview's axes (+x travel, +y up, -z into the scene).
 SUN_DIR = np.array([0.60, 0.17, -0.78])
-PLANET_DIR = np.array([-0.10, 0.36, -0.93])
+PLANET_DIR = np.array([-0.04, 0.21, -0.97])
 
 
 def spectral(size, seed, beta=2.0, lo=1.0, hi=1e9, stretch=(1.0, 1.0)):

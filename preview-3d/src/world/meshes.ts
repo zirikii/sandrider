@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Rng } from '../sim/rng';
 
 /**
@@ -84,7 +84,7 @@ export function ringGeometry(): THREE.BufferGeometry {
     for (let c = 0; c <= cols; c++) {
       const a = Math.abs(wrapAngle((c / cols) * Math.PI * 2));
       const lateral = Math.exp(-Math.pow((a - 1.4) / 0.13, 2));
-      glow[r * (cols + 1) + c] = (r <= 1 ? 0.85 : r === 2 ? 0.25 : 0) + (r >= 3 && r <= 5 ? lateral * 0.9 : 0);
+      glow[r * (cols + 1) + c] = (r <= 1 ? 0.85 : r === 2 ? 0.25 : 0) + (r >= 3 && r <= 5 ? lateral * 0.7 : 0);
     }
   }
   g.setAttribute('aGlow', new THREE.BufferAttribute(glow, 1));
@@ -317,5 +317,5 @@ export function mothWing(span: number, chord: number): THREE.BufferGeometry {
 }
 
 export function crystalGeometry(): THREE.BufferGeometry {
-  return mergeVertices(new THREE.OctahedronGeometry(1, 0).scale(0.45, 1, 0.45).toNonIndexed());
+  return new THREE.OctahedronGeometry(1, 0).scale(0.45, 1, 0.45);
 }

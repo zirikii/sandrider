@@ -163,8 +163,8 @@ export class Effects {
   private carry = { wake: 0, drift: 0, shed: 0, dig: 0 };
 
   constructor(tex: TextureSet) {
-    this.dust = new SpritePool({ max: 900, map: tex.plume_atlas, atlas: true, additive: false, streak: 0, gravity: 3.2, drag: 1.5 });
-    this.grains = new SpritePool({ max: 3200, map: null, atlas: false, additive: false, streak: 0.045, gravity: 26, drag: 0.35 });
+    this.dust = new SpritePool({ max: 1400, map: tex.plume_atlas, atlas: true, additive: false, streak: 0, gravity: 3.2, drag: 1.5 });
+    this.grains = new SpritePool({ max: 4500, map: null, atlas: false, additive: false, streak: 0.045, gravity: 26, drag: 0.35 });
     this.sparks = new SpritePool({ max: 700, map: null, atlas: false, additive: true, streak: 0.06, gravity: 22, drag: 0.6 });
     this.glow = new SpritePool({ max: 700, map: tex.lumen_sprite, atlas: false, additive: true, streak: 0, gravity: -1.5, drag: 1.8 });
     this.group.add(this.dust.mesh, this.grains.mesh, this.sparks.mesh, this.glow.mesh);
@@ -191,17 +191,17 @@ export class Effects {
   breach(x: number, y: number, slope: number, speed: number, vx: number): void {
     const p = Math.min(1.6, speed / 24);
     const nx = -slope * 0.5;
-    for (let i = 0; i < 75 * p; i++) {
+    for (let i = 0; i < 135 * p; i++) {
       const a = this.r(0, Math.PI * 2);
       const out = Math.sqrt(this.rng.next());
       const up = speed * this.r(0.18, 0.95) * (1.1 - out * 0.55);
       this.puff(
         x + Math.cos(a) * out * 2.6, y + this.r(-0.8, 1.2), Math.sin(a) * out * 2.6,
         vx * this.r(0.12, 0.5) + Math.cos(a) * out * 11 * p + nx * up, up, Math.sin(a) * out * 9 * p,
-        this.r(0.9, 2.3), this.r(0.7, 1.6), this.r(2.2, 5.2), this.r(0.45, 0.85),
+        this.r(1.1, 2.9), this.r(1.0, 2.5), this.r(3.2, 7.5), this.r(0.5, 0.95),
       );
     }
-    for (let i = 0; i < 620 * p; i++) {
+    for (let i = 0; i < 900 * p; i++) {
       const a = this.r(0, Math.PI * 2);
       const out = Math.sqrt(this.rng.next());
       this.grain(
@@ -213,7 +213,7 @@ export class Effects {
 
   dive(x: number, y: number, speed: number, vx: number, clean: boolean): void {
     const p = Math.min(1.4, speed / 40);
-    for (let i = 0; i < 42 * p; i++) {
+    for (let i = 0; i < 70 * p; i++) {
       const back = this.r(-1, 0.6);
       this.puff(
         x + this.r(-2, 1), y + this.r(-0.4, 0.8), this.r(-2.6, 2.8),

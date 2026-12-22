@@ -49,6 +49,6 @@ function rollout(src: SandriderSim, lead: number, hold: number, release: number,
       return -1e6 + i * 100;
     }
   }
-  for (const e of s.events) if (e.type === 'sloppy') value -= 250;
-  return value + (s.score - start) + s.combo * 60;
+  for (const e of s.events) if (e.type === 'sloppy') value -= 600;
+  return value + (s.score - start) + s.combo * 350;
 }
