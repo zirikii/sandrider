@@ -200,13 +200,14 @@ export function basaltGeometry(seed: number, halfW: number, halfTop: number, bot
       const pos = col.getAttribute('position');
       const uvAttr = col.getAttribute('uv');
       const tilt = rng.range(-0.22, 0.22);
+      const turn = rng.range(-0.08, 0.08);
       for (let i = 0; i < pos.count; i++) {
         const isTop = pos.getY(i) > 0;
         if (isTop) pos.setY(i, pos.getY(i) + pos.getX(i) * tilt);
         uvAttr.setXY(i, uvAttr.getX(i) * 0.9 + ix * 0.37, (pos.getY(i) + iz * 3.1) * 0.13);
       }
       col.computeVertexNormals();
-      col.rotateY(rng.range(-0.08, 0.08));
+      col.rotateY(turn);
       col.translate(x, bottom + (capY - bottom) / 2, z);
       parts.push(col);
     }
