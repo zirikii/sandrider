@@ -18,3 +18,4 @@ unity/*.sln
 unity/Assets/Generated/
 unity/Assets/Generated.meta
 unity/obj/
+*.whl
