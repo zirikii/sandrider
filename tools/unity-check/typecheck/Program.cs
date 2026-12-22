@@ -6,9 +6,9 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
 string repo = args[0], cs = args[1], gfx = Path.Combine(args[2], "Packages"), input = args[3];
-var framework = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
-    .Where(p => Path.GetFileName(p).StartsWith("System.") || Path.GetFileName(p) is "netstandard.dll" or "mscorlib.dll")
-    .Select(p => (MetadataReference)MetadataReference.CreateFromFile(p)).ToArray();
+// Unity compiles game code against .NET Standard 2.1, so newer APIs must fail here.
+string packs = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(typeof(object).Assembly.Location)!, "../../../packs/NETStandard.Library.Ref"));
+var framework = Directory.GetFiles(packs, "*.dll", SearchOption.AllDirectories).Select(p => (MetadataReference)MetadataReference.CreateFromFile(p)).ToArray();
 
 string[] defines =
 {
