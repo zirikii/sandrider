@@ -11,7 +11,7 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "record": "npm run build && node tests/record.mjs",
-    "golden": "tsx tests/make-golden.ts",
+    "golden": "tsx tests/make-golden.ts && tsx tests/make-shapes.ts",
     "test": "npm run typecheck && npm run test:unit && npm run build && npm run test:e2e"
   },
   "dependencies": {

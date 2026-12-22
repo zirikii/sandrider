@@ -1,0 +1,7 @@
+{
+    "name": "Sandrider.Core",
+    "rootNamespace": "Sandrider.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

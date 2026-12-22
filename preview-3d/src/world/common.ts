@@ -5,7 +5,7 @@ export const SUN_DIR = new THREE.Vector3(0.6, 0.17, -0.78).normalize();
 /** Key light sits higher and further round than the visible sun so faces toward the camera still read. */
 export const KEY_DIR = new THREE.Vector3(0.62, 0.52, -0.46).normalize();
 export const SUN_COLOR = new THREE.Color(1.0, 0.66, 0.38);
-export const FOG_COLOR = new THREE.Color(0.5, 0.235, 0.105);
+export const FOG_COLOR = new THREE.Color(0.43, 0.19, 0.085);
 export const TEAL = new THREE.Color(0.1, 0.85, 0.78);
 
 /** The trench the body travels in: sand is cut away between these two planes. */
@@ -40,7 +40,7 @@ export function installAtmosphere(): void {
         float low = exp(-max(vFogPos.y + 6.0, 0.0) * 0.018);
         float amount = 1.0 - exp(-pow(dist * fogDensity, 1.25) * (0.35 + 0.65 * low));
         float toward = max(dot(ray, vec3(${SUN_DIR.toArray().map((n) => n.toFixed(4)).join(',')})), 0.0);
-        vec3 haze = fogColor * (0.75 + 0.5 * toward) + vec3(0.95, 0.5, 0.19) * pow(toward, 9.0) * 0.8;
+        vec3 haze = fogColor * (0.75 + 0.5 * toward) + vec3(0.95, 0.5, 0.19) * pow(toward, 14.0) * 0.5;
         return mix(col, haze, clamp(amount, 0.0, 0.97));
       }
     #endif`;

@@ -1,0 +1,9 @@
+{
+    "name": "Sandrider",
+    "rootNamespace": "Sandrider",
+    "references": [
+        "Sandrider.Core",
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": true
+}

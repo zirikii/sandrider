@@ -1,0 +1,14 @@
+{
+    "name": "Sandrider.Editor",
+    "rootNamespace": "Sandrider.EditorTools",
+    "references": [
+        "Sandrider",
+        "Sandrider.Core",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}

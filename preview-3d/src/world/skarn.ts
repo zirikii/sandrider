@@ -138,7 +138,7 @@ export class SkarnView {
         .replace('#include <common>', '#include <common>\nvarying float vGlow; varying float vSeg; uniform float uTime; uniform float uGlow;')
         .replace('#include <emissivemap_fragment>', /* glsl */ `
           float wave = 0.45 + 0.55 * pow(0.5 + 0.5 * sin(vSeg * 0.55 + uTime * 5.0), 3.0);
-          totalEmissiveRadiance += vec3(0.07, 0.95, 0.84) * vGlow * wave * uGlow * 1.7;`);
+          totalEmissiveRadiance += vec3(0.07, 0.95, 0.84) * vGlow * wave * uGlow * 0.95;`);
     };
     return m;
   }
@@ -206,7 +206,7 @@ export class SkarnView {
     this.glow.value += (energy - this.glow.value) * Math.min(1, dt * 8);
     this.light.position.copy(this.headPos).addScaledVector(t, 1.5);
     this.light.position.z += 1.8;
-    this.light.intensity = 40 + this.glow.value * 45;
+    this.light.intensity = 14 + this.glow.value * 26;
 
     const buried = Math.max(0, Math.min(1, sim.depth / 2));
     shared.uGlowPoints.value.forEach((g, i) => {

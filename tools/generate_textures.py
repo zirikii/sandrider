@@ -19,7 +19,7 @@ TAU = math.tau
 
 # Direction to the sun in the preview's axes (+x travel, +y up, -z into the scene).
 SUN_DIR = np.array([0.60, 0.17, -0.78])
-PLANET_DIR = np.array([-0.10, 0.36, -0.93])
+PLANET_DIR = np.array([-0.04, 0.21, -0.97])
 
 
 def spectral(size, seed, beta=2.0, lo=1.0, hi=1e9, stretch=(1.0, 1.0)):
@@ -277,6 +277,14 @@ def gen_lumen(seed):
     save("lumen_sprite", np.concatenate([col, (np.clip(d, 0, 1) * 255)[..., None]], -1))
 
 
+def gen_grain(_seed):
+    """Soft round dot shared by sand grains and sparks."""
+    u, v = uv(64)
+    r = np.hypot(u - 0.5, v - 0.5) * 2
+    alpha = 1 - smooth(0.25, 1.0, r)
+    save("grain_dot", np.concatenate([np.full((64, 64, 3), 255.0), (alpha * 255)[..., None]], -1))
+
+
 def gen_sky(seed):
     """Equirectangular dusk: ochre haze, streaked cirrus, ringed planet."""
     w, h = 4096, 2048
@@ -335,7 +343,7 @@ def gen_sky(seed):
 
 GENERATORS = {
     "sand": gen_sand, "strata": gen_strata, "carapace": gen_carapace, "basalt": gen_basalt,
-    "hull": gen_hull, "plume": gen_plume, "lumen": gen_lumen, "sky": gen_sky,
+    "hull": gen_hull, "plume": gen_plume, "lumen": gen_lumen, "sky": gen_sky, "grain": gen_grain,
 }
 
 
