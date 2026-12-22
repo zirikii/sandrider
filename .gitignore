@@ -14,3 +14,7 @@ unity/UserSettings/
 unity/Builds/
 unity/*.csproj
 unity/*.sln
+# Rebuilt by SandriderSceneBuilder the first time the project opens.
+unity/Assets/Generated/
+unity/Assets/Generated.meta
+unity/obj/

@@ -62,12 +62,12 @@ test('clean landings raise the multiplier shown on the HUD', async ({ page }) =>
   await expect(page.locator('[data-k=call]')).toContainText('Clean entry');
 });
 
-test('a spice cloud boosts speed and slows time', async ({ page }) => {
+test('a lumen cloud boosts speed and slows time', async ({ page }) => {
   await open(page);
   const before = await page.evaluate(() => {
     const t = window.__SANDRIDER_TEST__;
     const s = t.state();
-    t.spawnSpice(s.x + 6, s.y + 1);
+    t.spawnLumen(s.x + 6, s.y + 1);
     return s;
   });
   const after = await advance(page, 0.15);

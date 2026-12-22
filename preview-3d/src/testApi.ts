@@ -62,7 +62,7 @@ export function installTestApi(game: Game, input: InputState, errors: string[]) 
     slope: (x: number) => sim.dunes.slope(x),
     height: (x: number) => sim.dunes.height(x),
     spawnHazard: (kind: HazardKind, x: number) => sim.spawnHazard(kind, x),
-    spawnSpice: (x: number, y: number) => sim.spawnLumen(x, y),
+    spawnLumen: (x: number, y: number) => sim.spawnLumen(x, y),
   };
   window.__SANDRIDER_TEST__ = api;
   return api;

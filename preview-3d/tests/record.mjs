@@ -85,7 +85,7 @@ function must(ok, what) {
 if (wants('combo')) {
   await record('gameplay-dive-breach-combo', 18, 33, () => ({}), (s) => {
     must(s.counts.breach >= 4, 'four breaches');
-    must(s.counts.lumen >= 1, 'a spice cloud');
+    must(s.counts.lumen >= 1, 'a lumen cloud');
     must(s.bestCombo >= 3, 'a combo of three');
     must(s.run === 0, 'an uninterrupted run');
   });

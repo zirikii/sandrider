@@ -108,7 +108,7 @@ describe('landings', () => {
   });
 });
 
-describe('spice clouds', () => {
+describe('lumen clouds', () => {
   it('boosts speed, slows time briefly and scores', () => {
     sim.spawnLumen(sim.x + 6, sim.y + 1);
     const vx = sim.vx;

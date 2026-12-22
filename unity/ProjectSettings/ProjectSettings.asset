@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 28
+  productGUID: 7d5e1c0f9a3b4e6c8f21b0a4c6d83e17
+  companyName: Sandrider
+  productName: Sandrider
+  defaultScreenWidth: 1920
+  defaultScreenHeight: 1080
+  m_ActiveColorSpace: 1
+  runInBackground: 0
+  resizableWindow: 1
+  fullscreenMode: 1
+  bundleVersion: 1.0.0
+  activeInputHandler: 1

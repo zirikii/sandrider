@@ -76,7 +76,7 @@ int CheckShapes()
 
 static string EventName(SimEventType t) => t switch
 {
-    SimEventType.Spice => "lumen",
+    SimEventType.Lumen => "lumen",
     SimEventType.NearMiss => "nearMiss",
     _ => t.ToString().ToLowerInvariant(),
 };

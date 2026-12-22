@@ -277,6 +277,14 @@ def gen_lumen(seed):
     save("lumen_sprite", np.concatenate([col, (np.clip(d, 0, 1) * 255)[..., None]], -1))
 
 
+def gen_grain(_seed):
+    """Soft round dot shared by sand grains and sparks."""
+    u, v = uv(64)
+    r = np.hypot(u - 0.5, v - 0.5) * 2
+    alpha = 1 - smooth(0.25, 1.0, r)
+    save("grain_dot", np.concatenate([np.full((64, 64, 3), 255.0), (alpha * 255)[..., None]], -1))
+
+
 def gen_sky(seed):
     """Equirectangular dusk: ochre haze, streaked cirrus, ringed planet."""
     w, h = 4096, 2048
@@ -335,7 +343,7 @@ def gen_sky(seed):
 
 GENERATORS = {
     "sand": gen_sand, "strata": gen_strata, "carapace": gen_carapace, "basalt": gen_basalt,
-    "hull": gen_hull, "plume": gen_plume, "lumen": gen_lumen, "sky": gen_sky,
+    "hull": gen_hull, "plume": gen_plume, "lumen": gen_lumen, "sky": gen_sky, "grain": gen_grain,
 }
 
 

@@ -92,7 +92,7 @@ namespace Sandrider.Core
         }
     }
 
-    public sealed class SpiceCloud
+    public sealed class LumenCloud
     {
         public int Id;
         public double X, Y;
@@ -104,7 +104,7 @@ namespace Sandrider.Core
     {
         private readonly Tuning t;
         private Rng rng;
-        private double nextHazardX, nextSpiceX;
+        private double nextHazardX, nextLumenX;
         private int nextId = 1;
         private HazardKind lastKind = HazardKind.None;
 
@@ -113,10 +113,10 @@ namespace Sandrider.Core
             t = tuning;
             rng = new Rng(seed);
             nextHazardX = t.firstHazardX;
-            nextSpiceX = t.firstLumenX;
+            nextLumenX = t.firstLumenX;
         }
 
-        public void Fill(double headX, DuneField dunes, List<Hazard> hazards, List<SpiceCloud> clouds)
+        public void Fill(double headX, DuneField dunes, List<Hazard> hazards, List<LumenCloud> clouds)
         {
             while (nextHazardX < headX + t.spawnAhead)
             {
@@ -129,11 +129,11 @@ namespace Sandrider.Core
                 double gap = t.hazardGapStart + (t.hazardGapEnd - t.hazardGapStart) * ramp;
                 nextHazardX += gap * rng.Range(0.85, 1.3);
             }
-            while (nextSpiceX < headX + t.spawnAhead)
+            while (nextLumenX < headX + t.spawnAhead)
             {
-                double x = nextSpiceX;
-                clouds.Add(new SpiceCloud { Id = nextId++, X = x, Y = dunes.Height(x) + rng.Range(8.0, 17.0) });
-                nextSpiceX += rng.Range(t.lumenGapMin, t.lumenGapMax);
+                double x = nextLumenX;
+                clouds.Add(new LumenCloud { Id = nextId++, X = x, Y = dunes.Height(x) + rng.Range(8.0, 17.0) });
+                nextLumenX += rng.Range(t.lumenGapMin, t.lumenGapMax);
             }
         }
     }

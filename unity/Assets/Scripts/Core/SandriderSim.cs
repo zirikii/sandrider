@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Sandrider.Core
 {
-    public enum SimEventType { Breach, Dive, Clean, Perfect, Sloppy, Spice, NearMiss, Crash, Restart }
+    public enum SimEventType { Breach, Dive, Clean, Perfect, Sloppy, Lumen, NearMiss, Crash, Restart }
 
     public readonly struct SimEvent
     {
@@ -34,7 +34,7 @@ namespace Sandrider.Core
 
         public readonly Tuning T;
         public readonly List<Hazard> Hazards = new List<Hazard>();
-        public readonly List<SpiceCloud> Clouds = new List<SpiceCloud>();
+        public readonly List<LumenCloud> Clouds = new List<LumenCloud>();
         public readonly List<SimEvent> Events = new List<SimEvent>();
         private readonly List<double> trail = new List<double>();
         private readonly uint seed;
@@ -143,7 +143,7 @@ namespace Sandrider.Core
             Integrate(dt);
             CrossSurface();
             PushTrail();
-            CollectSpice();
+            CollectLumen();
             Collide(dt);
             if (Crashed) return;
 
@@ -250,7 +250,7 @@ namespace Sandrider.Core
             Emit(type, points, kind);
         }
 
-        private void CollectSpice()
+        private void CollectLumen()
         {
             double reach = T.lumenRadius + T.headRadius;
             foreach (var c in Clouds)
@@ -263,7 +263,7 @@ namespace Sandrider.Core
                 Vx = Math.Min(T.speedMax, Vx + T.lumenSpeedBoost);
                 BoostTimer = T.lumenBoostTime;
                 slowmoTimer = T.lumenSlowmoTime;
-                Award(SimEventType.Spice, T.scoreLumen);
+                Award(SimEventType.Lumen, T.scoreLumen);
             }
         }
 

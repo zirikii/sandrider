@@ -36,7 +36,7 @@ export class Hud {
     switch (e.type) {
       case 'clean': this.pop = 1; this.call(`Clean entry ${pts}`, 'var(--sand)'); break;
       case 'perfect': this.pop = 1.5; this.call(`Perfect entry ${pts}`, 'var(--amber)'); break;
-      case 'lumen': this.call(`Spice surge ${pts}`, 'var(--teal)'); break;
+      case 'lumen': this.call(`Lumen surge ${pts}`, 'var(--teal)'); break;
       case 'nearMiss': this.call(`Near miss ${pts}`, 'var(--teal)'); break;
       case 'sloppy': this.call('Rough landing', 'var(--alarm)', 0.7); break;
       case 'crash': this.call(`Hit ${HAZARD_NAME[e.kind]}`, 'var(--alarm)', 1.1); break;
