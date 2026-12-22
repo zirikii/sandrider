@@ -49,7 +49,7 @@ export class Hud {
     this.callTimer -= dt;
     this.pop *= Math.exp(-8 * dt);
     this.el.score.textContent = Math.floor(sim.score).toLocaleString('en');
-    this.el.meta.textContent = `${Math.floor(sim.x)} m   best ${Math.floor(sim.best).toLocaleString('en')}`;
+    this.el.meta.textContent = `${Math.floor(sim.x)} m     best ${Math.floor(sim.best).toLocaleString('en')}`;
     this.el.mult.textContent = `x${sim.multiplier}`;
     this.el.combo.classList.toggle('on', sim.combo > 0);
     this.el.combo.style.transform = `scale(${1 + this.pop * 0.35})`;

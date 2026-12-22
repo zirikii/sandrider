@@ -54,6 +54,7 @@ export function installTestApi(game: Game, input: InputState, errors: string[]) 
       if (o.altitude !== undefined) {
         sim.y = sim.dunes.height(sim.x) + o.altitude;
         sim.airborne = o.altitude > 0;
+        sim.airTime = sim.airborne ? 1 : 0;
       }
       if (o.vx !== undefined) sim.vx = o.vx;
       if (o.vy !== undefined) sim.vy = o.vy;

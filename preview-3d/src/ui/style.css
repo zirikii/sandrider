@@ -5,7 +5,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1a0d08; col
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 #hud { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 1px 10px rgba(30, 10, 0, .65); }
 .score { position: absolute; top: 26px; left: 36px; font-weight: 700; font-size: 58px; line-height: 1; font-variant-numeric: tabular-nums; }
-.meta { position: absolute; top: 88px; left: 38px; font-size: 19px; opacity: .85; font-variant-numeric: tabular-nums; }
+.meta { position: absolute; white-space: pre; top: 88px; left: 38px; font-size: 19px; opacity: .85; font-variant-numeric: tabular-nums; }
 .combo { position: absolute; top: 22px; right: 36px; text-align: right; font-weight: 700; font-size: 66px; line-height: 1; color: var(--amber);
   transform-origin: 100% 0; opacity: 0; transition: opacity .2s; }
 .combo.on { opacity: 1; }
